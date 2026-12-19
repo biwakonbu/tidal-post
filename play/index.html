@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10162a">
+  <title>配達を始める | 潮灯郵便</title>
+  <meta name="description" content="月夜の港を駆ける郵便鳥。45秒で3通届けて、消えた灯りを取り戻そう。灯台ガニのランプが赤く光ったら、すり抜けるチャンス。">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+
+<meta property="og:image" content="https://biwakonbu.github.io/tidal-post/card-638cbabbb2e0.jpg">
+<meta name="twitter:image" content="https://biwakonbu.github.io/tidal-post/card-638cbabbb2e0.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:title" content="潮灯郵便 | ブラウザ体験版">
+<meta property="og:url" content="https://biwakonbu.github.io/tidal-post/play/">
+<meta property="og:image:secure_url" content="https://biwakonbu.github.io/tidal-post/card-638cbabbb2e0.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="月明かりの港に立つ赤いマフラーの郵便鳥と灯台ガニ。潮灯郵便、45秒の配達アクション。">
+<meta property="og:description" content="月夜の港を駆ける郵便鳥。45秒で3通届けて、消えた灯りを取り戻そう。灯台ガニのランプが赤く光ったら、すり抜けるチャンス。">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="潮灯郵便">
+<meta name="twitter:title" content="潮灯郵便 | ブラウザ体験版">
+<meta name="twitter:description" content="月夜の港を駆ける郵便鳥。45秒で3通届けて、消えた灯りを取り戻そう。灯台ガニのランプが赤く光ったら、すり抜けるチャンス。">
+<meta name="twitter:image:alt" content="月明かりの港に立つ赤いマフラーの郵便鳥と灯台ガニ。潮灯郵便、45秒の配達アクション。">
+<meta name="boxel:share" content="https://biwakonbu.github.io/tidal-post/?card=638cbabbb2e0">
+<meta name="boxel:message" content="『潮灯郵便』ブラウザ体験版 羽ばたいて、港に灯りを。">
+<link rel="canonical" href="https://biwakonbu.github.io/tidal-post/play/">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="game.css?v=e74cd9bb05dc">
+  <link rel="stylesheet" href="../share.css?v=dcb21a46ba25">
+  <script defer src="../share.js?v=d5bf8810502f"></script>
+</head>
+<body>
+  <main id="stage">
+    <div class="frame">
+      <canvas id="port" width="640" height="360" aria-label="港を駆ける郵便鳥。矢印キーかタップで移動、スペースで羽ばたき。"></canvas>
+      <div id="curtain" role="region" aria-labelledby="headline">
+        <div class="splash">
+          <span id="edition" lang="en">T I D A L　P O S T</span>
+          <h1 id="headline">潮灯郵便</h1>
+          <p id="message">45秒で、3つのポストに手紙を届けよう</p>
+          <button id="action" type="button" disabled>準備中</button>
+          <nav class="post-menu" aria-label="体験版メニュー">
+            <button id="help" type="button" aria-haspopup="dialog">遊び方</button>
+            <a href="../">紹介ページ</a>
+            <button type="button" data-share hidden>シェア</button>
+          </nav>
+        </div>
+      </div>
+      <button id="wing" aria-label="羽ばたきで回避" type="button" hidden><svg viewBox="0 0 24 20" width="32" aria-hidden="true"><path fill="currentColor" d="M1 17h4v-4h2V9h3V6h3V4h4V2h6v3h-2v2h-5v1h4v2h-3v1h-5v1h4v2h-3v2H9v2H5v1H1z"/></svg></button>
+    </div>
+    <div class="rail" id="settings">
+      <button id="pause" type="button" aria-label="一時停止" disabled>Ⅱ</button>
+      <span class="brand">TIDAL POST</span>
+      <div class="mixer">
+        <button id="silence" data-mute type="button">消音中</button>
+        <label>BGM<input type="range" min="0" max="100" data-channel="music" aria-label="BGM 音量"><output>0%</output></label>
+        <label>効果音<input type="range" min="0" max="100" data-channel="sfx" aria-label="効果音の音量"><output>0%</output></label>
+      </div>
+    </div>
+    <div class="guide">
+      <span class="kbd"><kbd>WASD</kbd> / <kbd>↑↓←→</kbd> 移動　<kbd>Space</kbd> 羽ばたき　<kbd>Esc</kbd> 休憩</span>
+      <span class="touch">行き先をタップ　羽根ボタンで回避</span>
+      <span>カニが光ったら、羽ばたいてすり抜けよう</span>
+      <span class="wide-tip">横向きにすると、港を大きく表示できます</span>
+    </div>
+    <span class="sr" id="event" aria-live="polite"></span>
+  </main>
+  <dialog id="how" aria-labelledby="how-title">
+    <h2 id="how-title">遊び方</h2>
+    <p>45秒以内に、封筒が浮かぶ3つのポストへ。近づくと自動で配達します。</p>
+    <dl>
+      <dt>移動</dt>
+      <dd>矢印キーか WASD。行き先をタップ、またはクリックしても走れます。</dd>
+      <dt>回避</dt>
+      <dd>赤い予告の後、カニが突進します。直前に Space かスマホの羽根ボタンで飛び越えよう。</dd>
+      <dt>休憩</dt>
+      <dd>Esc か Ⅱ で一時停止。音量は下のバーで調整できます。</dd>
+    </dl>
+    <button id="return" type="button" autofocus>戻る</button>
+  </dialog>
+  <script src="../volume.js?v=10dabea0721e"></script>
+  <script src="poses.js?v=4ae4eca94ec9"></script>
+  <script src="world.js?v=3b51ac576aa1"></script>
+  <script src="sound.js?v=73f5834ffb59"></script>
+  <script src="dispatch.js?v=7f3d760c43db"></script>
+  <script src="draw.js?v=945bf5c5b8c6"></script>
+  <script src="game.js?v=8e5e5782fe36"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{width:100%;height:100%;margin:0}
+html{background:#0b1121;color:#ffebc3;font-family:ui-rounded,"Hiragino Sans","Yu Gothic",sans-serif}
+body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 43%,#2b2843,#0b1222 70%);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#stage{width:min(100%,1280px,calc((100dvh - 98px)*1.7777778));container-type:inline-size}
+.frame{position:relative;isolation:isolate;aspect-ratio:16/9;box-shadow:0 0 0 1px #886556,0 12px 48px #0307155c}
+canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:none}
+canvas.live{cursor:crosshair}
+button,input{cursor:pointer;touch-action:manipulation}
+button{font:inherit;color:inherit;font-weight:700;background:#21304b;border:1px solid #4a5674;border-radius:5px;min-height:32px;padding:3px 10px}
+button:disabled{cursor:default;opacity:.58}
+button:focus-visible,input:focus-visible{outline:3px solid #f9bf61;outline-offset:2px}
+button:hover:not(:disabled){color:#fff;background:#324469}
+button:active:not(:disabled){transform:translateY(1px)}
+#curtain{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#0c1426e6,#0c1023b8 29%,#0e162136 66%)}
+.splash{text-align:center;margin-top:-.6cqw;text-shadow:0 2px 1px #0c1428,0 4px 18px #0c1428;color:#ffeac1}
+#edition{display:block;font:800 1.55cqw ui-monospace,monospace;letter-spacing:.3cqw;color:#fcca7e}
+#edition:before,#edition:after{content:"";display:inline-block;width:5cqw;height:1px;vertical-align:middle;background:#eeaa64;margin-inline:1.4cqw}
+h1{margin:.6cqw 0 0;font:950 8.3cqw/1.24 "Hiragino Mincho ProN","Yu Mincho",serif;letter-spacing:.12em;padding-left:.12em;background:linear-gradient(#ffffed 38%,#ffbc6d 95%);background-clip:text;color:transparent;filter:drop-shadow(0 3px #8e3831) drop-shadow(0 3px #141727);text-shadow:none}
+#message{font-size:max(12px,1.78cqw);font-weight:700;letter-spacing:.075em;margin:1.15cqw 0 2.9cqw}
+#action{position:relative;font-weight:850;letter-spacing:.14em;background:#ffe6ad;color:#4c2b30;border:0;border-radius:0;min-width:22cqw;font-size:max(13px,1.9cqw);padding:1.04cqw 2.2cqw;box-shadow:inset 0 0 0 2px #fff2bf,0 3px #e69458,0 6px #522d3b,0 7px 10px #05152571}
+#action:before{content:"";display:inline-block;width:0;height:0;border-left:.64em solid #bf4030;border-block:.4em solid transparent;margin-right:.8em;vertical-align:-.04em}
+#action:hover:not(:disabled){background:#fff6d4;color:#312331}
+.rail,.guide,.mixer,.mixer label{display:flex;align-items:center}
+.rail{position:relative;gap:14px;min-height:52px;padding:8px 12px;background:#121b32;border-bottom:1px solid #303950}
+.brand{font:800 14px ui-monospace,monospace;letter-spacing:.18em;color:#ffc675}
+#pause{width:40px;min-height:34px;font-size:15px}
+.mixer{margin-left:auto;gap:16px;font-size:13px}
+#silence{font-size:12px;min-width:68px}
+#silence[aria-pressed="true"]{border-color:#cd8b49;color:#ffd090}
+.mixer label{gap:6px;font-weight:600;white-space:nowrap}
+output{font:500 13px ui-monospace,monospace;width:4ch;text-align:right}
+input{accent-color:#ffba66;width:clamp(56px,13cqw,150px);height:24px;margin:0}
+.guide{justify-content:center;gap:3cqw;padding:10px 3px;color:#b1bace;font-size:clamp(11px,1.16cqw,14px)}
+kbd{background:#1c273f;padding:1px 4px;border:1px solid #44516d;border-radius:3px;font:inherit;color:#f6ddb9}
+.touch,.wide-tip{display:none}
+#how{margin:auto;max-width:min(440px,calc(100vw - 26px));max-height:calc(100dvh - 24px);padding:20px 22px;border:2px solid #ffbc68;background:#101a31;color:#ffecca;font-size:14px;line-height:1.75}
+#how::backdrop{background:#080c1bd6}
+#how h2{margin:0;font-size:20px}
+#how p{margin:8px 0 16px}
+#how dl{display:grid;grid-template-columns:3em 1fr;gap:12px 0}
+#how dt{color:#ffcb77;font-weight:700}
+#how dd{color:#e0ebff;margin:0}
+#how button{display:block;margin:16px auto 0;min-height:40px;width:120px;color:#362031;background:#ffd28b}
+@media(max-height:440px){
+ #how{padding:12px 18px;font-size:13px;max-width:min(580px,calc(100vw - 26px))}
+ #how dl{gap:6px;margin:5px 0}
+ #how p,#how button{margin-block:6px}
+}
+@media(orientation:portrait) and (pointer:coarse) and (max-width:690px){
+ .wide-tip{display:block;color:#8fa4c4;width:100%;text-align:center;padding-top:10px}
+ .rail{flex-wrap:wrap}
+ .mixer{flex:1;justify-content:space-around}
+ .mixer input{height:36px}
+}
+.post-menu{position:absolute;bottom:3%;inset-inline:0;display:flex;align-items:center;justify-content:center;gap:2px;font:650 clamp(12px,1.4cqw,16px)/1.4 "Hiragino Sans",sans-serif;text-shadow:none}
+.post-menu a,.post-menu button{display:grid;place-items:center;font:inherit;min-height:clamp(32px,4cqw,44px);padding:4px max(12px,1.6cqw);border:0;border-radius:0;background:#0c152ded;color:#ffeecf;text-decoration:none;touch-action:manipulation}
+.post-menu a:focus-visible{outline:3px solid #f9bf61;outline-offset:2px}
+.post-menu a:hover,.post-menu button:hover{color:#fff;background:#324469}
+@container(max-width:520px){
+ .splash{margin-top:-6cqw}
+ .post-menu{bottom:1.5%}
+ #edition{font-size:9px}
+ #message{letter-spacing:.01em}
+}
+.sr{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px}
+#wing{position:absolute;bottom:3.4%;right:3.2%;display:grid;place-content:center;aspect-ratio:1;background:#12253bea;border:2px solid #a6fae6;color:#afffe8;border-radius:50%;width:max(44px,9cqw);touch-action:none;user-select:none;-webkit-user-select:none}
+#wing.wait{color:#6b7887;border-color:#89a2bb76}
+@media(pointer:coarse),(max-width:690px){
+  .kbd,.brand{display:none}
+  .touch{display:inline}
+  .guide{flex-wrap:wrap;gap:4px 12px}
+  .rail{min-height:42px;gap:4px;padding:4px}
+  .mixer{gap:2.4cqw;font-size:11px}
+  .mixer label{gap:3px}
+  #silence{min-width:48px;padding:2px}
+  #pause{width:32px;padding:0}
+  output{font-size:11px}
+  input{width:14cqw}
+  #message{margin:1.8cqw 0 3.6cqw}
+}
+@media(max-height:545px){
+  #stage{width:min(100%,calc((100dvh - 44px)*1.7777778))}
+  .guide,.brand{display:none}
+  .rail{min-height:42px;padding:4px}
+}
+@container(max-width:572px){
+ .brand{display:none}
+ .mixer{gap:1.8cqw;font-size:11px}
+ .mixer label{gap:2px}
+ .mixer input{width:14cqw}
+ .rail{gap:4px;padding-inline:4px}
+}
+@container(max-width:380px){
+ .mixer input{width:12cqw}
+ output{width:3.3ch;font-size:10px}
+ #silence{font-size:11px}
+}

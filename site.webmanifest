@@ -1,0 +1,22 @@
+{
+  "display": "browser",
+  "icons": [
+    {
+      "sizes": "192x192",
+      "src": "icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "sizes": "512x512",
+      "src": "icon-512.png",
+      "type": "image/png"
+    }
+  ],
+  "name": "潮灯郵便",
+  "start_url": "./",
+  "theme_color": "#0d152a",
+  "background_color": "#0b1326",
+  "short_name": "潮灯郵便",
+  "scope": "./",
+  "lang": "ja"
+}
