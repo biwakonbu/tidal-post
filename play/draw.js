@@ -55,6 +55,7 @@ function dockRenderer(h,images,soft) {
       if(p.hit>72)halo(x,y-16,28,38,'255,70,50',.89);
       if(!soft&&p.hit%13>=6)c.globalAlpha=.63;
     }
+    window.updateCourier(pose);
     sprite(pose,p.dir,x,y);
     c.globalAlpha=1;
     if(!state.result&&state.age<132){
@@ -137,7 +138,9 @@ function dockRenderer(h,images,soft) {
 
   return function render(s,t,live){
     const p=s.hero;
-    background(t,s.lit);
+    const arrived=window.arrivedPosts(s,h);
+    background(t,arrived,soft ? -1 : (s.age+s.end)/60,s.lit);
+    window.updateDelivery(s,arrived);
     if(p.steps.length){
       const dest=p.steps.at(-1);
       ring(dest.x,dest.y,11+sin(t*8)*1.5,7,'#9cf4db');dot(dest.x,dest.y,cream);
@@ -179,6 +182,6 @@ function dockRenderer(h,images,soft) {
       const q=1-l.n/29,x=l.x+(l.tx-l.x)*q,y=l.y+(l.ty-l.y)*q-sin(q*PI)*45;
       halo(x,y,27,20,honey,.52);letter(x,y,q<.41);
     }
-    if(live)header(s);
+    if(live && !window.externalDelivery.matches)header({...s,lit:arrived});
   };
 }

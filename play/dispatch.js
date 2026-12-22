@@ -144,7 +144,7 @@ function dispatchRound(h,sound,report,finish) {
         state.lit[i-1]=true;
         state.letters.push({x:p.x,y:p.y-23,tx:q.x,ty:q.y-34,n:29});
         circle(q,'#ffeb89',44,27);burst(q,19,['#fff5b0','#ffb843','#ffc264'],8,1.15);
-        sound.play('stamp');report('配達 '+state.lit.filter(Boolean).length+' / 3');
+        sound.play('stamp');report(['西','北','東'][i-1]+'へ投函中');
       }
     }
   }
@@ -204,7 +204,9 @@ function dispatchRound(h,sound,report,finish) {
     for(const letter of state.letters){
       if(--letter.n===0)burst({x:letter.tx,y:letter.ty},14,['#fce496','#fffab9'],0,1.18);
     }
+    const flying=state.letters.length;
     state.letters=state.letters.filter(a=>a.n>0);
+    if(state.letters.length<flying) report(window.arrivalNotice(state,h));
     for(const k of state.fx){
       k.n--;
       if(k.r)continue;

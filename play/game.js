@@ -26,16 +26,17 @@
     keys.clear();flap=false;pointer=null;
   }
   function setMode(next){
+    const resume=mode==='break';
     release();
     mode=next;
     const live=mode==='run';
-    curtain.hidden=live;wing.hidden=!live||!touch;
+    curtain.dataset.mode=next;curtain.hidden=live;wing.hidden=!live||!touch;
     canvas.classList.toggle('live',live);pause.disabled=!live;
     action.disabled=false;
     const s=round.state;
-    if(live){report('配達開始');return}
+    if(live){report(resume?'配達を再開':'配達開始');return}
     const sec=((2700-s.left)/60).toFixed(2);
-    const summary=s.lit.filter(Boolean).length+' / 3 通を配達';
+    const summary='配達 '+window.arrivedPosts(s,h).filter(Boolean).length+' / 3 通';
     const messages={
       ready:['T I D A L　P O S T','潮灯郵便','45秒で、3つのポストに手紙を届けよう','配達を始める'],
       break:['P A U S E','ひと休み',summary+'　残り '+Math.ceil(s.left/60)+' 秒','配達を続ける'],
@@ -44,8 +45,29 @@
       hurt:['R E T R Y','カニにご用心',summary+'　赤い予告の終わりに羽ばたこう','もう一度遊ぶ']
     };
     const [en,title,message,label]=messages[next];
-    $('edition').textContent=en;$('headline').textContent=title;$('message').textContent=message;
-    action.textContent=label;report(title+'。'+message);
+    const posting=next==='break' && s.letters.length>0;
+    const edition=$('edition');
+    edition.textContent=en;
+    if(posting) {
+      const space=document.createElement('span'),phase=document.createElement('span');
+      space.textContent=en;
+      space.setAttribute('aria-hidden','true');
+      phase.lang='ja';
+      phase.textContent='投函中';
+      edition.replaceChildren(space,phase);
+    }$('headline').textContent=title;$('message').textContent=message;
+    if(next==='ready') {
+      const short=document.createElement('span');
+      short.className='brief';
+      short.setAttribute('aria-hidden','true');
+      short.textContent='45秒で3通の手紙を届けよう';
+      const original=document.createElement('span');
+      original.className='details';
+      original.textContent=message;
+      $('message').replaceChildren(original,short);
+    }
+    action.textContent=label;report(next==='break'?
+      title+'。'+(posting?'投函中。':'')+window.arrivalNotice(s,h)+'。残り'+Math.ceil(s.left/60)+'秒':title+'。'+message);
   }
   function finish(reason){setMode(reason)}
   function go(){

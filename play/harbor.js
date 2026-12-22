@@ -1,0 +1,49 @@
+(() => {
+  const $=id=>document.getElementById(id);
+  const marks=[...document.querySelectorAll('.ports span')];
+  const style=matchMedia('(prefers-reduced-motion: reduce)');
+  const external=window.externalDelivery=matchMedia('(max-aspect-ratio: 4/5) and (min-height:540px)');
+  const poses={
+    mail:'perch',mail_wing_up:'reach',mail_wing_mid:'lift',mail_wing_down:'beat',
+    mail_step_r:'step',mail_step_l:'land'
+  };
+  // 受領後も封筒の飛行中は未着。盤面、進捗、停止画面、通知で同じ判定を使う。
+  window.arrivedPosts=(s,h)=>s.lit.map((on,k)=>on && !s.letters.some(l=>
+    l.tx===h.nodes[k+1][0] && l.ty===h.nodes[k+1][1]-34));
+  window.arrivalNotice=(s,h)=>'3通中'+window.arrivedPosts(s,h).filter(Boolean).length+'通を配達済み';
+  let prior='',previousPose='';
+  window.updateDelivery = (s,arrived) => {
+    if (!external.matches) return;
+    const {hp,cool}=s.hero;
+    const time=Math.ceil(s.left/60);
+    const key=[time,hp,cool,...s.lit,...arrived].join('/');
+    if (prior!==key) {
+      prior=key;
+      $('count').textContent='配達 '+arrived.filter(Boolean).length+' / 3 通';
+      $('watch').textContent='00:'+String(time).padStart(2,'0');
+      $('watch').dataset.urgent=time<=9?'yes':'no';
+      for(const [k,m] of marks.entries()) {
+        const state=arrived[k]?'done':s.lit[k]?'flying':'waiting';
+        if (m.dataset.state!==state) {
+          m.dataset.state=state;
+          m.setAttribute('aria-label',['西','北','東'][k]+(arrived[k]?' 配達済み':s.lit[k]?' 投函中':' 未配達'));
+        }
+      }
+      $('hearts').textContent='♥'.repeat(Math.max(0,hp))+'♡'.repeat(Math.max(0,3-hp));
+      $('hearts').setAttribute('aria-label','体力 '+hp+' / 3');
+      $('charge').style.width=(1-cool/63)*100+'%';
+      $('next').textContent=cool?'回復中':'羽ばたく';
+    }
+  };
+  window.updateCourier = pose => {
+    if (!external.matches) return;
+    const cut=style.matches?'perch':poses[pose];
+    if (cut && previousPose!==cut) {
+      const img=$('courier');
+      const prefix='../art/'+cut+'-';
+      img.srcset=prefix+'4.png 1.8x, '+prefix+'8.png 3.7x, '+prefix+'12.png 5.5x';
+      img.src=prefix+'4.png';
+      previousPose=cut;
+    }
+  };
+})();

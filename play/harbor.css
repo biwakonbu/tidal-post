@@ -1,0 +1,156 @@
+#manifest,#gauges{display:none}
+#curtain {background:radial-gradient(ellipse at 50% 44%,#0c1426ee 5%,#0c1023ae 27%,transparent 68%)}
+/* 通常の停止と同じ行高と罫線の間隔を残し、狭い画面でも動作名を読める大きさにする。 */
+#edition:has([lang=ja]) {position:relative;bottom:clamp(0px,22px - 5cqw,3px)}
+#edition [aria-hidden=true] {visibility:hidden}
+#edition [lang=ja] {
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font:800 max(14px,1.55cqw)/1 sans-serif;white-space:nowrap;letter-spacing:.06em;
+  text-shadow:0 1px 2px #13152d,0 0 6px #13152d;
+}
+@media(max-aspect-ratio:4/5) and (min-height:540px) {
+  body {background:radial-gradient(ellipse at 73% 27%,#372947,#141932 40%,#0a1125 85%)}
+  #manifest,#gauges {display:flex;align-items:center;justify-content:space-between}
+  #manifest {
+    width:94%;margin:0 auto min(2.4vh,20px);position:relative;
+    padding:clamp(9px,2.8cqw,18px) 4cqw;
+    background:linear-gradient(112deg,#312943,#141c37 47%);
+    box-shadow:0 5px 20px #03061645;
+    border:1px solid #53445f;
+  }
+  #manifest:before {
+    content:"";height:4px;position:absolute;top:-4px;inset-inline:-1px;
+    background:repeating-linear-gradient(128deg,#283554 0 10px,#db6149 10px 20px,#283554 20px 30px,#658bb2 30px 40px)
+  }
+  .stamp {
+    flex:none;position:relative;width:clamp(55px,18cqw,102px);aspect-ratio:1;
+    background:linear-gradient(145deg,#46365e,#b86257);border:2px solid #ffde95;
+    outline:2px dashed #ffdfaa;outline-offset:0;
+  }
+  #courier {position:absolute;width:153%;height:auto;bottom:-6%;left:-20%;max-width:none}
+  .checklist {flex:1;padding-left:5cqw;min-width:0}
+  .heading,.ports,.ports span {display:flex;align-items:center;justify-content:space-between}
+  .heading {font-weight:800;color:#ffe3b8;font-size:clamp(15px,4.4cqw,24px);letter-spacing:.03em}
+  #watch {font:850 1em ui-monospace,monospace;color:#a6ffeb}
+  #watch[data-urgent=yes] {color:#ff8476}
+  .ports {font-size:clamp(13px,3.5cqw,19px);gap:0;margin-top:2.4cqw;background:#12183380}
+  .ports span {flex:1;justify-content:center;gap:.45em;color:#fff0da;border:0;padding:.3em 0;font-weight:700}
+  .ports span + span {border-left:1px solid #524961}
+  .ports svg {display:block;flex-shrink:0;width:1.53em;height:auto;margin-inline:-.14em}
+  .ports span[data-state=done] svg,.ports .flying,.ports span[data-state=flying] .waiting {display:none}
+  .ports span[data-state=flying] .flying {display:inline}
+  .ports span[data-state=flying] svg {position:relative;top:-.18em}
+  /* 切手はプレイ中だけ控えめにし、配達した方角には消印を押す。 */
+  #stage:has(.live) .stamp {transform:scale(.74);filter:saturate(.76)}
+  .ports span[data-state=done] {
+    color:#ffdda0;
+    background:linear-gradient(105deg,#613d3a,#392838);
+  }
+  .ports span[data-state=done]:before {
+    content:"済";flex-shrink:0;background:#ffcf8714;line-height:1.2em;
+    width:1.35em;height:1.35em;display:grid;place-items:center;
+    border:1.5px solid;border-radius:50%;transform:rotate(-12deg);
+  }
+  .ports span {height:2.25em}
+  #gauges {display:none;padding:10px 4cqw;width:100%;height:clamp(58px,21cqw,104px);gap:4cqw}
+  #stage:has(.live) #gauges {display:flex}
+  .vital {width:45%;letter-spacing:.18em;font-size:clamp(20px,6cqw,32px);color:#ff7171}
+  .gauge {height:5px;position:relative;background:#293355}
+  #charge {display:block;height:100%;background:#84f9d8}
+  #next {margin-right:22cqw;font-size:clamp(13px,3.8cqw,21px);color:#a6fae6;white-space:nowrap}
+  #wing {top:calc(100% + clamp(29px,10.5cqw,52px));bottom:auto;transform:translateY(-50%);width:clamp(54px,16cqw,82px);right:4cqw}
+  #stage:not(:has(.live)) .frame {margin-bottom:clamp(58px,calc(var(--boxel-menu-height,15)*1cqw),104px)}
+  .post-menu {bottom:auto;top:calc(100% + clamp(29px,calc(var(--boxel-menu-height,15)*.5cqw),52px) - 21px);gap:5px}
+  .post-menu a,.post-menu button {min-height:42px;padding:4px 9px;font-size:13px}
+  .splash {margin-top:-8cqw}
+  #action {min-height:40px;font-size:14px}
+  #message {font-size:clamp(12px,3.3cqw,17px);padding:3px 8px;background:#0e1936d4}
+  .guide {font-size:clamp(12px,3.4cqw,17px);padding-top:14px;gap:6px}
+  .rail {border-top:1px solid #37415d}
+}
+@media(max-height:690px) {#stage .wide-tip {display:none}}
+@media(max-height:650px) and (max-aspect-ratio:4/5) {#stage .guide {padding-top:6px;gap:1px}}
+@media(max-aspect-ratio:4/5) and (min-width:520px) {#stage .guide {padding-top:8px;gap:3px}}
+
+#message .brief {display:none}
+@media(max-aspect-ratio:4/5) and (min-height:540px) {
+  #curtain[data-mode=ready] #message {
+    width:max-content;
+    margin-inline:auto;
+    padding-inline:6px;
+    letter-spacing:.025em;
+    text-shadow:0 1px #080d21;
+  }
+  #message .details {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  #message .brief {display:inline}
+}
+
+/* 配達前は同じ高さの切手欄を案内に使い、三つのポストと郵便鳥を先に見せる。 */
+@media(max-aspect-ratio:4/5) and (min-height:540px) {
+  #stage:has(#curtain[data-mode=ready]) #manifest .checklist {visibility:hidden}
+  #curtain[data-mode=ready] {background:none}
+  #curtain[data-mode=ready] .splash {display:contents}
+  #curtain[data-mode=ready] #edition {display:none}
+  #curtain[data-mode=ready] h1 {
+    position:absolute;
+    bottom:calc(100% + min(2.4vh,20px) + clamp(36px,11cqw,57px));
+    left:30cqw;
+    font-size:clamp(24px,7.65cqw,43px);
+    filter:drop-shadow(0 2px #8f3833);
+  }
+  #curtain[data-mode=ready] #message {
+    position:absolute;bottom:calc(100% + min(2.4vh,20px) + clamp(11px,3.3cqw,18px));
+    left:30cqw;margin:0;padding:0;background:none;font-size:clamp(12px,3.7cqw,19px);
+  }
+  #curtain[data-mode=ready] #action {
+    position:absolute;
+    top:calc(100% + clamp(29px,calc(var(--boxel-menu-height,21)*.5cqw),52px) - 24px);
+    left:3cqw;
+    min-height:42px;
+    min-width:38cqw;
+    padding:0 2cqw;
+    font-size:clamp(13px,3.6cqw,20px);
+    letter-spacing:.05em;
+  }
+  #curtain[data-mode=ready] #action:before {margin-right:.55em}
+  #curtain[data-mode=ready] .post-menu {left:auto;right:2cqw;gap:.65cqw}
+  #curtain[data-mode=ready] .post-menu :is(a,button) {
+    font-size:clamp(12px,3.35cqw,18px);
+    padding-inline:1.4cqw;
+  }
+}
+
+@media not all and (max-aspect-ratio:4/5) and (min-height:540px) {
+  #curtain[data-mode=ready] {
+    display:block;
+    justify-items:start;
+    background:radial-gradient(ellipse 65% 50% at 9% 5%,#0e1532e6,#12193358 60%,transparent 78%),
+      linear-gradient(0deg,#10152ee8 0%,transparent 26%);
+  }
+  #curtain[data-mode=ready] .splash {
+    text-align:left;
+    width:96%;
+    margin:1.1cqw 0 0 3.2cqw;
+  }
+  /* 西桟橋の封筒が浮き上がる空間を確保する。 */
+  @container (max-width:750px) {
+    #curtain[data-mode=ready] #edition {display:none}
+  }
+  #curtain[data-mode=ready] #edition:before {content:none}
+  #curtain[data-mode=ready] #edition {margin-left:1cqw;font-size:max(10px,1.45cqw)}
+  #curtain[data-mode=ready] h1 {font-size:7.6cqw;line-height:1.15;margin-top:.5cqw}
+  #curtain[data-mode=ready] #message {
+    margin:.6cqw 0 0 .8cqw;
+    width:max-content;
+    color:#fff4d6;
+    padding:.55cqw 1cqw;
+    background:#0f1935c7;
+    text-shadow:0 1px #111834;
+    font-size:clamp(12px,1.92cqw,23px);
+  }
+  #curtain[data-mode=ready] .brief {display:inline}
+  #curtain[data-mode=ready] .details {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  #curtain[data-mode=ready] #action {position:absolute;right:3cqw;bottom:3.8cqw;min-height:42px}
+  #curtain[data-mode=ready] .post-menu {inset:auto auto 3cqw 3cqw}
+  #curtain[data-mode=ready] .post-menu :is(a,button) {padding-inline:1.5cqw}
+}

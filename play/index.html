@@ -34,9 +34,17 @@
   <link rel="stylesheet" href="game.css?v=e74cd9bb05dc">
   <link rel="stylesheet" href="../share.css?v=dcb21a46ba25">
   <script defer src="../share.js?v=d5bf8810502f"></script>
+<link rel="stylesheet" href="harbor.css?v=53011419e746">
+<link rel="stylesheet" href="../boxel-placement.css">
 </head>
 <body>
   <main id="stage">
+    <header id="manifest">
+      <div class="stamp"><img id="courier" src="../art/perch-4.png" srcset="../art/perch-4.png 1.8x, ../art/perch-8.png 3.7x, ../art/perch-12.png 5.5x" alt=""></div>
+      <div class="checklist"><div class="heading"><strong id="count">配達便</strong><time id="watch">00:45</time></div>
+        <div class="ports"><span><svg aria-hidden="true" viewBox="0 0 24 20"><g class="waiting"><rect x="3" y="4" width="18" height="12" fill="#ffebc2"/><path d="M3 5 12 11 21 5" stroke="#c9613e" stroke-width="1.6" fill="none"/></g><g class="flying"><path d="M3 7 20 3 23 15 6 19Z" fill="#ffb249"/><path d="M2 5 19 1 22 13 5 17Z" fill="#fff0c3"/><path d="M2.5 6 12.5 10 19.5 2" stroke="#c34b31" stroke-width="1.6" fill="none"/></g></svg>西</span><span><svg aria-hidden="true" viewBox="0 0 24 20"><g class="waiting"><rect x="3" y="4" width="18" height="12" fill="#ffebc2"/><path d="M3 5 12 11 21 5" stroke="#c9613e" stroke-width="1.6" fill="none"/></g><g class="flying"><path d="M3 7 20 3 23 15 6 19Z" fill="#ffb249"/><path d="M2 5 19 1 22 13 5 17Z" fill="#fff0c3"/><path d="M2.5 6 12.5 10 19.5 2" stroke="#c34b31" stroke-width="1.6" fill="none"/></g></svg>北</span><span><svg aria-hidden="true" viewBox="0 0 24 20"><g class="waiting"><rect x="3" y="4" width="18" height="12" fill="#ffebc2"/><path d="M3 5 12 11 21 5" stroke="#c9613e" stroke-width="1.6" fill="none"/></g><g class="flying"><path d="M3 7 20 3 23 15 6 19Z" fill="#ffb249"/><path d="M2 5 19 1 22 13 5 17Z" fill="#fff0c3"/><path d="M2.5 6 12.5 10 19.5 2" stroke="#c34b31" stroke-width="1.6" fill="none"/></g></svg>東</span></div>
+      </div>
+    </header>
     <div class="frame">
       <canvas id="port" width="640" height="360" aria-label="港を駆ける郵便鳥。矢印キーかタップで移動、スペースで羽ばたき。"></canvas>
       <div id="curtain" role="region" aria-labelledby="headline">
@@ -54,6 +62,10 @@
       </div>
       <button id="wing" aria-label="羽ばたきで回避" type="button" hidden><svg viewBox="0 0 24 20" width="32" aria-hidden="true"><path fill="currentColor" d="M1 17h4v-4h2V9h3V6h3V4h4V2h6v3h-2v2h-5v1h4v2h-3v1h-5v1h4v2h-3v2H9v2H5v1H1z"/></svg></button>
     </div>
+    <div id="gauges">
+      <div class="vital"><b id="hearts"></b><div class="gauge"><i id="charge"></i></div></div>
+      <strong id="next">羽ばたく</strong>
+    </div>
     <div class="rail" id="settings">
       <button id="pause" type="button" aria-label="一時停止" disabled>Ⅱ</button>
       <span class="brand">TIDAL POST</span>
@@ -65,7 +77,7 @@
     </div>
     <div class="guide">
       <span class="kbd"><kbd>WASD</kbd> / <kbd>↑↓←→</kbd> 移動　<kbd>Space</kbd> 羽ばたき　<kbd>Esc</kbd> 休憩</span>
-      <span class="touch">行き先をタップ　羽根ボタンで回避</span>
+      <span class="touch">ポストをタップで移動　羽根ボタンで回避</span>
       <span>カニが光ったら、羽ばたいてすり抜けよう</span>
       <span class="wide-tip">横向きにすると、港を大きく表示できます</span>
     </div>
@@ -86,10 +98,11 @@
   </dialog>
   <script src="../volume.js?v=10dabea0721e"></script>
   <script src="poses.js?v=4ae4eca94ec9"></script>
-  <script src="world.js?v=3b51ac576aa1"></script>
+  <script src="world.js?v=79d681a4b023"></script>
   <script src="sound.js?v=73f5834ffb59"></script>
-  <script src="dispatch.js?v=7f3d760c43db"></script>
-  <script src="draw.js?v=945bf5c5b8c6"></script>
-  <script src="game.js?v=8e5e5782fe36"></script>
+  <script src="dispatch.js?v=4f8c8a34888c"></script>
+  <script src="draw.js?v=2871188eece3"></script>
+  <script src="harbor.js?v=d5ee94aca66e"></script>
+  <script src="game.js?v=f95fd3f1971b"></script>
 </body>
 </html>

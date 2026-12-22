@@ -308,11 +308,17 @@ function buildHarbor(canvas) {
       rope(x,y-10,u,v-10,n,'#d18362');
     });
     for(const [j,[x,y]] of moors.entries()) {
-      const lit=[0,2,3,4,5,6,7,9,10,11].includes(j);
+      const lit=[3,4,5,6].includes(j);
       ellipse(x+1,y+1,6,3,'#222742');
       box(x-4,y-13,9,14,'#171c32');box(x-3,y-13,7,12,'#563444');
       box(x-3,y-13,2,12,'#a95145');box(x-4,y-5,9,2,'#2f2a41');
       ellipse(x,y-13,5,3,'#713e43');ellipse(x,y-14,4,2,'#f3a763');
+      if ([0,2,7,9,10,11].includes(j)){
+        bobs.push([x,y,j]);
+        box(x-4,y-24,9,11,dark);box(x-5,y-17,11,2,dark);
+        box(x-3,y-23,7,6,'#364662');box(x-2,y-22,4,4,'#6a7994');
+        poly([[x,y-29],[x+7,y-23],[x-7,y-23]],dark);box(x-1,y-29,3,2,gold);
+      }
       if(lit){
         box(x-4,y-24,9,11,dark);box(x-5,y-17,11,2,dark);
         box(x-3,y-23,7,6,'#f67331');box(x-2,y-22,4,5,cream);dot(x+3,y-22,'#fde491');
@@ -334,7 +340,7 @@ function buildHarbor(canvas) {
     line(x-8,y-5,x,y+1,'#bb5f48');line(x+8,y-5,x,y+1,'#bb5f48');
     box(x-2,y-1,5,3,'#c33932');box(x-1,y-2,3,5,'#d73d32');dot(x-1,y-1,'#fff1ae');
   }
-  function mailbox(j,t,lit){
+  function mailbox(j,t,lit,incoming){
     const [x,y0]=nodes[j],y=y0-15;
     const p=2.4*sin(t*3.6+j),top=y-34;
     box(x-12,y-2,25,5,dark);box(x-10,y-4,21,5,'#a0614c');
@@ -352,8 +358,8 @@ function buildHarbor(canvas) {
       box(x-6,y-19,12,3,cream);halo(x,y-17,48,38,honey,.7);halo(x,y0,55,21,honey,.57);
       ring(x,y0,30,18,'#ffda7b');ring(x,y0,29,17,'#ffc97b');
       halo(x,y-28,25,23,honey,.6);star(x,y-32,3,cream);
-      line(x-5,top-6,x-1,top-2,cream,2);line(x-1,top-2,x+6,top-9,cream,2);
-    }else{
+      line(x-7,top-7,x-1,top-1,cream,3);line(x-1,top-1,x+8,top-11,cream,3);
+    }else if(!incoming){
       halo(x,top-12+p,22,18,honey,.46);
       letter(x,top-12+p);box(x-2,top-4+p,5,1,gold);box(x-1,top-3+p,3,1,gold);dot(x,top-2+p,cream);
     }
@@ -400,7 +406,13 @@ function buildHarbor(canvas) {
       c.restore();
     }
   });
-  function background(t,lit) {
+  const postLamps={0:0,2:0,10:1,11:1,7:2,9:2};
+  const warmed=[0,0,0];
+  function background(t,lit,seconds=0,accepted=lit) {
+    lit.forEach((on,i)=>{
+      if (!on) warmed[i]=0;
+      if (on && !warmed[i]) warmed[i]=seconds;
+    });
     c.drawImage(sky,0,0);
     for(const [x,y,phase,scale] of stars){
       const f=sin(phase+t*1.2);
@@ -441,8 +453,22 @@ function buildHarbor(canvas) {
       for(let i=0;i<18;i++)box(x-10+sin(t*2+i)*9,y+40+i*4,8+i%4*3,1,i%2?'#ff884466':'#ffce7799');
     }
     c.drawImage(dock,0,0);
-    for(const [x,y,j] of bobs)halo(x,y-19,14,14,honey,.28+.16*sin(j+t*4));
-    for(let j=1;j<=3;j++)mailbox(j,t,lit[j-1]);
+    for(const [x,y,j] of bobs){
+      const index=postLamps[j];
+      if(index===undefined) {
+        halo(x,y-19,14,14,honey,.28+.16*sin(j+t*4));
+        continue;
+      }
+      if(!lit[index])continue;
+      const dt=seconds-warmed[index];
+      const power=seconds===-1 ? 1 : Math.min(1,.18+dt*5);
+      c.globalAlpha=power;
+      box(x-3,y-23,7,6,'#ff8734');box(x-2,y-22,4,5,cream);dot(x+3,y-22,'#fde491');
+      halo(x,y-19,37,36,honey,.79);halo(x,y,32,13,honey,.49);
+      if(dt>.075 && dt<.49)star(x,y-20,dt<.23?5:3,cream);
+      c.globalAlpha=1;
+    }
+    for(let j=1;j<=3;j++)mailbox(j,t,lit[j-1],accepted[j-1] && !lit[j-1]);
     c.drawImage(foreground,0,0);
   }
   return {c:main,background,inside,nodes,edges,box,dot,line,ellipse,ring,poly,star,halo,letter,cream,gold,dark,honey};
