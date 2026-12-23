@@ -3,7 +3,8 @@ function postSound() {
   const settings=new BoxelSound.Settings('tidal-post',true);
   const panel=document.querySelector('#settings'),button=document.querySelector('#silence');
   const files=['tide','stamp','alarm','click','flap','ouch','dawn','dusk','welcome'];
-  let context,buses,music,job,scheduled=0,take=0;
+  let context,buses,music,scheduled=0,take=0;
+  const jobs=new Map();
   const sounds={},active=new Set();
   const sync=settings.bind(panel,()=>{
     const sample=settings.levels.sfx!==lastFX&&settings.levels.sfx>0;
@@ -29,16 +30,26 @@ function postSound() {
       buses=new BoxelSound.Buses(context,context.destination);
     }
     const resume=context.resume();
-    if(!job)job=Promise.all(files.map(async name=>{
+    function load(name){
+      if(jobs.has(name))return jobs.get(name);
+      const job=decode(name).catch(e=>{
+        jobs.delete(name);
+        if(settings.levels[name==='tide'?'music':'sfx'])throw e;
+      });
+      jobs.set(name,job);
+      return job;
+    }
+    async function decode(name){
       const bytes=window.TidalSamples?.[name]?
         Uint8Array.from(atob(window.TidalSamples[name]),ch=>ch.charCodeAt(0)).buffer:
         await fetch(name+'.wav').then(r=>{if(!r.ok)throw Error(name);return r.arrayBuffer()});
       sounds[name]=await context.decodeAudioData(bytes);
-    })).catch(e=>{job=null;throw e});
-    await Promise.all([resume,job]);
+    }
+    const requested=files.filter(name=>settings.levels[name==='tide'?'music':'sfx']);
+    await Promise.all([resume,...requested.map(load)]);
     if(!settings.on||document.hidden)return;
     buses.apply(settings.levels);
-    if(!music&&settings.levels.music) {
+    if(!music&&settings.levels.music&&sounds.tide) {
       music=context.createBufferSource();
       music.buffer=sounds.tide;music.loop=true;music.connect(buses.music);music.start();
     }
