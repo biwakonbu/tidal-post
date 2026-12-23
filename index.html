@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="./share.css?v=dcb21a46ba25">
 <script defer src="./share.js?v=d5bf8810502f"></script>
 <script defer src="./volume.js?v=10dabea0721e"></script>
-<script defer src="./audition.js?v=aba83a6cb209"></script>
+<script defer src="./audition.js?v=0d9cbaa6c244"></script>
 <script defer src="./site.js?v=34b118485475"></script>
 <link rel="stylesheet" href="./showcase.css?v=9298a80d0636">
 <script defer src="./showcase.js?v=d36a03a433c2"></script>
@@ -83,9 +83,9 @@
           <div class="sound has-preview" data-trial-settings="tidal-post" hidden>
             <button type="button" data-mute aria-pressed="false">音声</button>
             <label>BGM<input data-channel="music" type="range" min="0" max="100" value="0" autocomplete="off" aria-label="ゲームの BGM"><output>0%</output></label>
-            <button type="button" data-audition="music" data-src="./play/tide.wav?v=d69d7d7952bd" aria-label="BGMを試聴" aria-pressed="false" disabled></button>
+            <button type="button" data-audition="music" data-src="./play/tide.flac?v=a0799200748c" data-fallback="./play/tide.wav?v=d69d7d7952bd" aria-label="BGMを試聴" aria-pressed="false" disabled></button>
             <label>効果音<input data-channel="sfx" type="range" min="0" max="100" value="0" autocomplete="off" aria-label="ゲームの効果音"><output>0%</output></label>
-            <button type="button" data-audition="sfx" data-src="./play/stamp.wav?v=06e39f0ba891" aria-label="効果音を試聴" aria-pressed="false" disabled></button>
+            <button type="button" data-audition="sfx" data-src="./play/stamp.flac?v=4737b33014db" data-fallback="./play/stamp.wav?v=06e39f0ba891" aria-label="効果音を試聴" aria-pressed="false" disabled></button>
             <span data-audition-status role="status"></span>
             <span class="sound-note">音量を上げると試聴できます。設定はゲームに引き継がれます。</span>
           </div>

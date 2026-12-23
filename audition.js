@@ -50,11 +50,20 @@
     }
 
     async function fetchClip(track) {
-        const response = await fetch(track.button.dataset.src, {
-            mode: "same-origin", credentials: "omit", signal: AbortSignal.timeout?.(track.music ? 15000 : 5000)
-        });
-        if (!response.ok) throw Error("Missing preview");
-        return ctx.decodeAudioData(await response.arrayBuffer());
+        const { src, fallback } = track.button.dataset;
+        // 読み込みの上限は 2 形式の合計。停止後に予備の音源を取得しない。
+        const signal = AbortSignal.timeout?.(track.music ? 15000 : 5000);
+        const decode = async url => {
+            const response = await fetch(url, { mode: "same-origin", credentials: "omit", signal });
+            if (!response.ok) throw Error("Missing preview");
+            return ctx.decodeAudioData(await response.arrayBuffer());
+        };
+        try {
+            return await decode(src);
+        } catch (error) {
+            if (!fallback || signal?.aborted || !track.voice || !track.input.valueAsNumber) throw error;
+            return decode(fallback);
+        }
     }
 
     // スライダーの移動中は同じ音源のゲインだけを更新する。
