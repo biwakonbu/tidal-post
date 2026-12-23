@@ -35,14 +35,28 @@
       $('next').textContent=cool?'回復中':'羽ばたく';
     }
   };
+  function selectPose(img,cut) {
+    const prefix='../art/'+cut+'-';
+    img.srcset=prefix+'4.png 1.8x, '+prefix+'8.png 3.7x, '+prefix+'12.png 5.5x';
+    img.src=prefix+'4.png';
+  }
+  let prepared=false;
   window.updateCourier = pose => {
     if (!external.matches) return;
+    // 移動や羽ばたきは 1 回の通信より短い。縦画面で遊び始めた時だけ切手の差分を先に読む。
+    if (!prepared && !style.matches && $('port').classList.contains('live')) {
+      prepared=true;
+      for (const cut of Object.values(poses)) {
+        if (cut==='perch') continue;
+        const img=new Image();
+        img.decoding='async';
+        img.fetchPriority='low';
+        selectPose(img,cut);
+      }
+    }
     const cut=style.matches?'perch':poses[pose];
     if (cut && previousPose!==cut) {
-      const img=$('courier');
-      const prefix='../art/'+cut+'-';
-      img.srcset=prefix+'4.png 1.8x, '+prefix+'8.png 3.7x, '+prefix+'12.png 5.5x';
-      img.src=prefix+'4.png';
+      selectPose($('courier'),cut);
       previousPose=cut;
     }
   };
