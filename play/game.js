@@ -132,6 +132,7 @@
   $('return').addEventListener('click',()=>$('how').close());
   // マウス・タッチでミキサーを触った後もスペースで羽ばたけるようにする。
   $('settings').addEventListener('pointerup',e=>{if(e.target instanceof HTMLElement)e.target.blur()});
+  let painted;
   function frame(ts){
     const elapsed=last?Math.min(100,Math.max(0,ts-last)):0;
     last=ts;
@@ -141,7 +142,10 @@
       while(bank>=999.99999&&mode==='run'){bank-=1000;step()}
       wing.classList.toggle('wait',!!round.state.hero.cool);
     }
-    paint(round.state,soft?0:clock,mode!=='ready');
+    if(mode!=='break' && (mode==='run'||!soft||painted!==mode)){
+      paint(round.state,soft?0:clock,mode!=='ready');
+      painted=mode;
+    }
     requestAnimationFrame(frame);
   }
   setMode('ready');
