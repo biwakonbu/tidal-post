@@ -75,7 +75,7 @@
     const start=mode!=='break';
     if(start)round=dispatchRound(h,sound,report,finish);
     sound.begin(start);
-    setMode('run');bank=0;
+    setMode('run');bank=0;shortfall=0;
     if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
   }
   function hold(){
@@ -132,14 +132,22 @@
   $('return').addEventListener('click',()=>$('how').close());
   // マウス・タッチでミキサーを触った後もスペースで羽ばたけるようにする。
   $('settings').addEventListener('pointerup',e=>{if(e.target instanceof HTMLElement)e.target.blur()});
-  let painted;
+  let painted,shortfall=0;
   function frame(ts){
     const elapsed=last?Math.min(100,Math.max(0,ts-last)):0;
     last=ts;
     if(mode!=='break')clock+=elapsed/1000;
     if(mode==='run'){
-      bank+=elapsed*60;
-      while(bank>=999.99999&&mode==='run'){bank-=1000;step()}
+      // 16.6 / 16.7 ms の丸めだけで停止と二重更新を繰り返さない。
+      // 最大 2 ms 先に進めた分も残し、次回の経過時間と相殺する。
+      // ミリ秒を 60 倍して蓄積し、16 ms が 3 回続く境界でも循環小数を引かない。
+      const hz=60,tick=1000,margin=2*hz,delta=elapsed*hz;
+      const catchingUp=bank>tick/2 && delta>=tick-2*margin;
+      // 短い間隔が続き、合計が丸め幅を超えたら、速い表示周期として実時間に従う。
+      shortfall=delta>=tick-margin && delta<tick ? shortfall+(tick-delta) : 0;
+      const due=catchingUp || shortfall>margin ? tick : tick-margin;
+      bank+=delta;
+      while(delta>0 && bank>=due && mode==='run'){bank-=tick;step()}
       wing.classList.toggle('wait',!!round.state.hero.cool);
     }
     if(mode!=='break' && (mode==='run'||!soft||painted!==mode)){

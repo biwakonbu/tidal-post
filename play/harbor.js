@@ -11,28 +11,43 @@
   window.arrivedPosts=(s,h)=>s.lit.map((on,k)=>on && !s.letters.some(l=>
     l.tx===h.nodes[k+1][0] && l.ty===h.nodes[k+1][1]-34));
   window.arrivalNotice=(s,h)=>'3通中'+window.arrivedPosts(s,h).filter(Boolean).length+'通を配達済み';
-  let prior='',previousPose='';
+  let priorTime,priorHp,priorCool,priorCount,previousPose='';
+  const priorStates=[];
   window.updateDelivery = (s,arrived) => {
     if (!external.matches) return;
     const {hp,cool}=s.hero;
     const time=Math.ceil(s.left/60);
-    const key=[time,hp,cool,...s.lit,...arrived].join('/');
-    if (prior!==key) {
-      prior=key;
-      $('count').textContent='配達 '+arrived.filter(Boolean).length+' / 3 通';
+    if (priorTime!==time) {
       $('watch').textContent='00:'+String(time).padStart(2,'0');
-      $('watch').dataset.urgent=time<=9?'yes':'no';
-      for(const [k,m] of marks.entries()) {
-        const state=arrived[k]?'done':s.lit[k]?'flying':'waiting';
-        if (m.dataset.state!==state) {
-          m.dataset.state=state;
-          m.setAttribute('aria-label',['西','北','東'][k]+(arrived[k]?' 配達済み':s.lit[k]?' 投函中':' 未配達'));
-        }
+      if (priorTime===undefined || (priorTime<=9)!==(time<=9))
+        $('watch').dataset.urgent=time<=9?'yes':'no';
+      priorTime=time;
+    }
+    let count=0;
+    for(let k=0;k<marks.length;k++) {
+      const state=arrived[k]?'done':s.lit[k]?'flying':'waiting';
+      if (arrived[k]) count++;
+      if (priorStates[k]!==state) {
+        marks[k].dataset.state=state;
+        marks[k].setAttribute('aria-label',['西','北','東'][k]+(arrived[k]?' 配達済み':s.lit[k]?' 投函中':' 未配達'));
+        priorStates[k]=state;
       }
+    }
+    if (priorCount!==count) {
+      $('count').textContent='配達 '+count+' / 3 通';
+      priorCount=count;
+    }
+    if (priorHp!==hp) {
       $('hearts').textContent='♥'.repeat(Math.max(0,hp))+'♡'.repeat(Math.max(0,3-hp));
       $('hearts').setAttribute('aria-label','体力 '+hp+' / 3');
+      priorHp=hp;
+    }
+    // ゲージの幅だけが変わるコマでは文言も読み上げも更新しない。
+    if (priorCool!==cool) {
       $('charge').style.width=(1-cool/63)*100+'%';
-      $('next').textContent=cool?'回復中':'羽ばたく';
+      if (priorCool===undefined || !!priorCool!==!!cool)
+        $('next').textContent=cool?'回復中':'羽ばたく';
+      priorCool=cool;
     }
   };
   function selectPose(img,cut) {
